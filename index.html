@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proteção Deles - Proteja seus filhos dos perigos online</title>
+    <meta name="description" content="Curso completo para proteger seus filhos dos perigos da internet. Aprenda a evitar pedófilos, golpistas e conteúdo impróprio. +2.900 pais já protegendo.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': 'hsl(0 74% 42%)',
+                        'brand-dark': 'hsl(0 0% 10%)',
+                        'brand-gray': 'hsl(0 0% 18%)',
+                        'brand-yellow': 'hsl(45 93% 58%)',
+                        'brand-green': 'hsl(142 72% 29%)',
+                        'brand-orange': 'hsl(25 95% 53%)',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, hsl(0 0% 10%), hsl(0 0% 18%));
+            color: white;
+            line-height: 1.6;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-red {
+            background: hsl(0 74% 42%);
+            color: white;
+        }
+        
+        .btn-red:hover {
+            background: hsl(0 74% 35%);
+        }
+        
+        .btn-green {
+            background: hsl(142 72% 29%);
+            color: white;
+        }
+        
+        .btn-green:hover {
+            background: hsl(142 72% 25%);
+        }
+        
+        .btn-premium {
+            background: linear-gradient(45deg, hsl(45 93% 58%), hsl(25 95% 53%));
+            color: black;
+        }
+        
+        .btn-premium:hover {
+            background: linear-gradient(45deg, hsl(45 93% 50%), hsl(25 95% 45%));
+        }
+        
+        .card {
+            background: rgba(46, 46, 46, 0.5);
+            border: 1px solid rgba(107, 114, 128, 0.3);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card-danger {
+            background: rgba(153, 27, 27, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+        }
+        
+        .card-success {
+            background: rgba(5, 46, 22, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .badge-alert {
+            background: rgba(239, 68, 68, 0.2);
+            color: rgb(248, 113, 113);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .badge-success {
+            background: rgb(34, 197, 94);
+            color: black;
+        }
+        
+        .badge-premium {
+            background: linear-gradient(45deg, hsl(45 93% 58%), hsl(25 95% 53%));
+            color: black;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        @media (max-width: 768px) {
+            .grid-cols-3,
+            .grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        .accordion {
+            background: rgba(46, 46, 46, 0.3);
+            border: 1px solid rgba(107, 114, 128, 0.6);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            background: rgba(46, 46, 46, 0.5);
+            border: none;
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .accordion-header:hover {
+            background: rgba(46, 46, 46, 0.7);
+        }
+        
+        .accordion-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-content.active {
+            max-height: 200px;
+            padding: 1rem 1.5rem;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 0;
+        }
+        
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-12 { margin-bottom: 3rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mt-12 { margin-top: 3rem; }
+        
+        .text-3xl { font-size: 1.875rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .text-5xl { font-size: 3rem; }
+        .text-6xl { font-size: 3.75rem; }
+        
+        @media (max-width: 768px) {
+            .text-6xl { font-size: 2.5rem; }
+            .text-5xl { font-size: 2rem; }
+            .text-4xl { font-size: 1.75rem; }
+        }
+        
+        .font-black { font-weight: 900; }
+        .font-bold { font-weight: 700; }
+        .font-semibold { font-weight: 600; }
+        
+        .text-red-500 { color: hsl(0 74% 42%); }
+        .text-yellow-400 { color: hsl(45 93% 58%); }
+        .text-green-400 { color: hsl(142 72% 29%); }
+        .text-green-500 { color: rgb(34, 197, 94); }
+        .text-blue-500 { color: rgb(59, 130, 246); }
+        .text-pink-500 { color: rgb(236, 72, 153); }
+        .text-gray-300 { color: rgb(209, 213, 219); }
+        .text-gray-400 { color: rgb(156, 163, 175); }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.5rem;
+        }
+        
+        .feature-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            background: rgb(34, 197, 94);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            color: black;
+            font-weight: bold;
+        }
+        
+        .testimonial {
+            background: rgba(46, 46, 46, 0.5);
+            border: 1px solid rgba(107, 114, 128, 0.6);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial:hover {
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+        
+        .stars {
+            color: rgb(251, 191, 36);
+            margin-bottom: 0.75rem;
+        }
+        
+        .pricing-card {
+            background: rgba(46, 46, 46, 0.3);
+            border: 1px solid rgba(107, 114, 128, 0.6);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .pricing-card.premium {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(249, 115, 22, 0.1));
+            border: 2px solid rgb(251, 191, 36);
+            transform: scale(1.05);
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .footer {
+            background: hsl(0 0% 10%);
+            border-top: 1px solid rgba(107, 114, 128, 0.8);
+            padding: 3rem 0;
+        }
+        
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .contact-card {
+            background: rgba(46, 46, 46, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .contact-icon {
+            width: 2rem;
+            height: 2rem;
+            margin: 0 auto 0.75rem;
+        }
+        
+        .legal-section {
+            border-top: 1px solid rgba(107, 114, 128, 0.7);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .legal-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <div style="max-width: 64rem; margin: 0 auto;">
+                <!-- Alert Badge -->
+                <div class="badge badge-alert mb-6">
+                    <span style="margin-right: 0.5rem;">⚠️</span>
+                    <span class="font-semibold">ALERTA URGENTE</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="text-6xl font-black mb-6" style="line-height: 1.1;">
+                    <span>A internet está colocando</span><br>
+                    <span class="text-red-500">nossas crianças</span><br>
+                    <span>em perigo</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-xl text-gray-300 mb-8" style="max-width: 32rem; margin-left: auto; margin-right: auto;">
+                    💡 Descubra como proteger seus filhos da adultização e dos perigos online.
+                </p>
+
+                <!-- Video Section -->
+                <div class="card card-danger mb-8" style="max-width: 48rem; margin-left: auto; margin-right: auto;">
+                    <div style="aspect-ratio: 16/9; background: rgba(55, 65, 81, 1); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; position: relative;">
+                        <div style="position: relative; z-index: 10;">
+                            <div style="width: 4rem; height: 4rem; background: rgba(239, 68, 68, 0.8); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                                <span style="color: white; font-size: 1.5rem;">▶</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main CTA -->
+                <a href="#pricing" class="btn btn-red mb-8" style="display: inline-block;">
+                    🔴 Quero proteger meu filho agora
+                </a>
+
+                <!-- Trust Indicators -->
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem; font-size: 0.875rem; color: rgb(156, 163, 175);">
+                    <div style="display: flex; align-items: center;">
+                        <span style="color: rgb(34, 197, 94); margin-right: 0.5rem;">🛡️</span>
+                        <span>Garantia de 7 dias</span>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <span style="color: rgb(59, 130, 246); margin-right: 0.5rem;">👥</span>
+                        <span>+2.900 pais protegendo</span>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <span style="color: rgb(251, 191, 36); margin-right: 0.5rem;">⭐</span>
+                        <span>Avaliação 4.9/5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section" style="background: linear-gradient(to bottom, hsl(0 0% 18%), hsl(0 0% 10%));">
+        <div class="container">
+            <div style="max-width: 64rem; margin: 0 auto; text-align: center;">
+                <!-- Alert Text -->
+                <div class="card card-danger mb-12">
+                    <h2 class="text-4xl font-bold text-red-500 mb-6">
+                        ⚠️ A Realidade Assustadora
+                    </h2>
+                    <p class="text-xl text-gray-300" style="line-height: 1.8;">
+                        Nossas crianças estão sendo expostas diariamente a <span class="text-red-500 font-semibold">golpistas, pedófilos e pessoas mal-intencionadas</span>. 
+                        Muitas vezes, esses esquemas acontecem debaixo do seu nariz — <span class="text-red-500 font-semibold">e você nem percebe</span>.
+                    </p>
+                </div>
+
+                <!-- Danger Statistics -->
+                <div class="grid grid-cols-3 mb-12">
+                    <div class="card card-danger text-center">
+                        <div class="text-4xl font-black text-red-500 mb-2">87%</div>
+                        <p class="text-gray-300">das crianças já foram expostas a conteúdo impróprio</p>
+                    </div>
+                    <div class="card card-danger text-center">
+                        <div class="text-4xl font-black text-red-500 mb-2">1 em 7</div>
+                        <p class="text-gray-300">crianças recebem abordagens suspeitas online</p>
+                    </div>
+                    <div class="card card-danger text-center">
+                        <div class="text-4xl font-black text-red-500 mb-2">92%</div>
+                        <p class="text-gray-300">dos pais não sabem como proteger adequadamente</p>
+                    </div>
+                </div>
+
+                <!-- Illustrations Grid -->
+                <div class="grid grid-cols-2">
+                    <div class="card">
+                        <div style="width: 100%; height: 12rem; background: rgba(55, 65, 81, 1); border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; color: rgb(156, 163, 175);">
+                            📱 Notícia Recente
+                        </div>
+                        <h3 class="font-bold text-yellow-400 mb-2">Notícias Recentes</h3>
+                        <p class="text-gray-300 text-sm">A "Adultização" de Felca revela o quanto os pais devem tomar atitudes</p>
+                    </div>
+                    <div class="card">
+                        <div style="width: 100%; height: 12rem; background: rgba(55, 65, 81, 1); border-radius: 0.5rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; color: rgb(156, 163, 175);">
+                            📱💀 Redes Sociais
+                        </div>
+                        <h3 class="font-bold text-yellow-400 mb-2">Redes Sociais</h3>
+                        <p class="text-gray-300 text-sm">Algoritmos expõem crianças a conteúdos cada vez mais perigosos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section" style="background: linear-gradient(to bottom, hsl(0 0% 10%), hsl(0 0% 18%));">
+        <div class="container">
+            <div style="max-width: 64rem; margin: 0 auto;">
+                <!-- Section Title -->
+                <div class="text-center mb-12">
+                    <h2 class="text-5xl font-black mb-6">
+                        <span>A forma de proteger seus filhos que</span><br>
+                        <span class="text-red-500">ninguém fala</span>, mas que qualquer pai pode aplicar
+                    </h2>
+                    
+                    <div class="card mb-8">
+                        <p class="text-xl text-gray-300 mb-6" style="line-height: 1.8;">
+                            Você está protegendo seus filhos <span class="text-red-500 font-semibold">de verdade</span> das redes sociais?
+                        </p>
+                        <p class="text-gray-300" style="line-height: 1.8;">
+                            A realidade é que os conteúdos impróprios moldam a mente deles — e depois, <span class="text-yellow-400">é quase impossível reverter os danos</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Course Benefits -->
+                <div class="card card-success mb-8">
+                    <h3 class="text-3xl font-bold text-center mb-8 text-green-400">
+                        No nosso curso você vai aprender, de maneira prática e acessível:
+                    </h3>
+                    
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="text-gray-300 font-medium">Proteger ao máximo o celular dos seus filhos</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="text-gray-300 font-medium">Usar ferramentas que identificam se seu filho está sendo alvo de hackers, golpistas ou pedófilos</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="text-gray-300 font-medium">Evitar exposição à pornografia — e caso já tenha ocorrido, como restaurar a dignidade da criança</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="text-gray-300 font-medium">Remover pessoas mal-intencionadas das redes sociais</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="text-gray-300 font-medium">Desativar conteúdos que destroem a inocência deles</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <span class="text-gray-300 font-medium">Criar uma rotina familiar mais segura</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="card card-danger text-center">
+                    <p class="text-xl text-gray-300 mb-6" style="font-style: italic;">
+                        "O Brasil precisa de pais que assumam seu papel de protetores.<br>
+                        <span class="text-red-500 font-semibold">Esse é o mínimo que nossas crianças merecem.</span>"
+                    </p>
+                    <a href="#pricing" class="btn btn-red">
+                        Proteger minha família agora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" style="background: linear-gradient(to bottom, hsl(0 0% 18%), hsl(0 0% 10%));">
+        <div class="container">
+            <div style="max-width: 72rem; margin: 0 auto;">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4">
+                        💬 <span class="text-green-400">Mais de 2.900 pais</span> já evitaram que seus filhos fossem expostos a pessoas más
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-3">
+                    <div class="testimonial">
+                        <div class="testimonial-header">
+                            <div style="width: 3rem; height: 3rem; background: rgba(156, 163, 175, 0.5); border-radius: 50%; margin-right: 1rem; display: flex; align-items: center; justify-content: center;">
+                                👩
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Marina S.</h4>
+                                <p class="text-gray-400 text-sm">Mãe de 2 filhos</p>
+                            </div>
+                        </div>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="text-gray-300 text-sm" style="font-style: italic;">Descobri que meu filho de 9 anos estava recebendo mensagens estranhas. Com as ferramentas do curso, consegui bloquear completamente. Recomendo para todos os pais!</p>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-header">
+                            <div style="width: 3rem; height: 3rem; background: rgba(156, 163, 175, 0.5); border-radius: 50%; margin-right: 1rem; display: flex; align-items: center; justify-content: center;">
+                                👨
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Roberto L.</h4>
+                                <p class="text-gray-400 text-sm">Pai de 3 filhos</p>
+                            </div>
+                        </div>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="text-gray-300 text-sm" style="font-style: italic;">O curso me abriu os olhos. Não sabia que existiam tantos perigos. Agora durmo tranquilo sabendo que meus filhos estão protegidos.</p>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-header">
+                            <div style="width: 3rem; height: 3rem; background: rgba(156, 163, 175, 0.5); border-radius: 50%; margin-right: 1rem; display: flex; align-items: center; justify-content: center;">
+                                👩‍🦰
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Ana C.</h4>
+                                <p class="text-gray-400 text-sm">Mãe solo</p>
+                            </div>
+                        </div>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="text-gray-300 text-sm" style="font-style: italic;">Como mãe solo, estava desesperada sem saber como proteger minha filha. Este curso foi a solução que eu precisava!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section" style="background: linear-gradient(to bottom, hsl(0 0% 10%), hsl(0 0% 18%));">
+        <div class="container">
+            <div style="max-width: 80rem; margin: 0 auto;">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-6">
+                        Escolha seu <span class="text-red-500">Plano de Proteção</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg">Investimento mínimo para proteger o que há de mais valioso: seus filhos</p>
+                </div>
+
+                <div class="grid grid-cols-2">
+                    <!-- Basic Plan -->
+                    <div class="pricing-card">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold mb-2">Plano Básico</h3>
+                            <div class="mb-4">
+                                <span class="text-gray-400" style="text-decoration: line-through;">R$ 59,90</span>
+                                <div class="text-4xl font-black text-green-400">R$ 29,90</div>
+                                <span class="badge badge-success text-xs font-bold">50% OFF</span>
+                            </div>
+                        </div>
+
+                        <ul class="feature-list mb-8">
+                            <li class="feature-item">
+                                <div class="feature-icon">✓</div>
+                                <span class="text-gray-300">Proteção total para você e seus filhos</span>
+                            </li>
+                            <li class="feature-item">
+                                <div class="feature-icon">✓</div>
+                                <span class="text-gray-300">Evitar contatos de pessoas más</span>
+                            </li>
+                            <li class="feature-item">
+                                <div class="feature-icon">✓</div>
+                                <span class="text-gray-300">Proteger e recuperar a inocência</span>
+                            </li>
+                            <li class="feature-item">
+                                <div class="feature-icon">✓</div>
+                                <span class="text-gray-300">Acesso a ferramentas de monitoramento</span>
+                            </li>
+                            <li class="feature-item">
+                                <div class="feature-icon">✓</div>
+                                <span class="text-gray-300">Grupo Exclusivo para Pais protetores</span>
+                            </li>
+                        </ul>
+
+                        <a href="#" class="btn btn-green" style="width: 100%;">
+                            Escolher Básico
+                        </a>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div class="pricing-card premium">
+                        <div class="pricing-badge">
+                            <span class="badge badge-premium">⭐ MAIS ESCOLHIDO ⭐</span>
+                        </div>
+
+                        <div class="text-center mb-6" style="margin-top: 1rem;">
+                            <h3 class="text-2xl font-bold text-yellow-400 mb-2">Plano Premium</h3>
+                            <div class="mb-4">
+                                <span class="text-gray-400" style="text-decoration: line-through;">R$ 269,90</span>
+                                <div class="text-5xl font-black text-yellow-400">R$ 59,90</div>
+                                <span class="badge" style="background: linear-gradient(45deg, hsl(0 74% 42%), hsl(25 95% 53%)); color: white; font-size: 0.75rem; font-weight: bold;">78% OFF</span>
+                            </div>
+                            <p class="text-yellow-300 font-semibold">Tudo do Básico + 6 Bônus Exclusivos</p>
+                        </div>
+
+                        <div style="margin-bottom: 2rem;">
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                                <h4 class="text-yellow-400 font-semibold mb-2">📋 Checklist Digital de Proteção Familiar</h4>
+                                <p class="text-gray-300 text-sm">Um guia rápido e prático com todos os passos que os pais devem seguir para blindar seus filhos online.</p>
+                            </div>
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                                <h4 class="text-yellow-400 font-semibold mb-2">🚫 Lista Secreta de Apps que Devem Ser Bloqueados</h4>
+                                <p class="text-gray-300 text-sm">Relatório exclusivo com aplicativos perigosos que parecem inofensivos, mas colocam crianças em risco.</p>
+                            </div>
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                                <h4 class="text-yellow-400 font-semibold mb-2">🤝 Modelo de Acordo Familiar Digital</h4>
+                                <p class="text-gray-300 text-sm">Documento pronto para pais e filhos assinarem juntos, criando regras claras de uso do celular e redes sociais.</p>
+                            </div>
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                                <h4 class="text-yellow-400 font-semibold mb-2">🎥 Mini-Curso: Como Conversar com Seu Filho</h4>
+                                <p class="text-gray-300 text-sm">Aulas curtas ensinando como falar com a criança sem gerar medo ou rebeldia.</p>
+                            </div>
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                                <h4 class="text-yellow-400 font-semibold mb-2">📲 Guia Rápido: Controle Parental</h4>
+                                <p class="text-gray-300 text-sm">Passo a passo para configurar tanto Android quanto iPhone em menos de 15 minutos.</p>
+                            </div>
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                                <h4 class="text-yellow-400 font-semibold mb-2">💤 Meditação Guiada para Crianças</h4>
+                                <p class="text-gray-300 text-sm">Áudio extra para ajudar a acalmar as crianças e reduzir a exposição a telas antes de dormir.</p>
+                            </div>
+                        </div>
+
+                        <div class="text-center mb-4">
+                            <p class="text-yellow-300 font-semibold">🌟 Mais de 2.900 pais já escolheram o Premium</p>
+                        </div>
+
+                        <a href="#" class="btn btn-premium" style="width: 100%;">
+                            Escolher Premium (Recomendado)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Payment Security -->
+                <div class="text-center mt-12">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem; color: rgb(156, 163, 175);">
+                        <div style="display: flex; align-items: center;">
+                            <span style="color: rgb(34, 197, 94); margin-right: 0.5rem;">🔒</span>
+                            <span>Pagamento 100% Seguro</span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <span style="color: rgb(59, 130, 246); margin-right: 0.5rem;">💳</span>
+                            <span>Cartão ou PIX</span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <span style="color: rgb(34, 197, 94); margin-right: 0.5rem;">🛡️</span>
+                            <span>SSL Certificado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="section" style="background: linear-gradient(to bottom, hsl(0 0% 18%), rgba(5, 46, 22, 0.2));">
+        <div class="container">
+            <div style="max-width: 48rem; margin: 0 auto; text-align: center;">
+                <div class="card card-success">
+                    <div style="font-size: 4rem; margin-bottom: 1.5rem;">🔒</div>
+                    <h2 class="text-4xl font-bold text-green-400 mb-6">
+                        Garantia de 7 dias
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-8" style="line-height: 1.8;">
+                        "Você tem <span class="text-green-400 font-semibold">7 dias para testar</span>. Se não sentir que sua família está mais segura, 
+                        <span class="text-green-400 font-semibold">devolvemos 100% do seu investimento</span>."
+                    </p>
+                    
+                    <div style="background: rgba(0, 0, 0, 0.3); border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem;">
+                        <h3 class="font-bold mb-4">✅ Garantia incondicional:</h3>
+                        <div style="color: rgb(209, 213, 219);">
+                            <p>• Sem perguntas, sem complicações</p>
+                            <p>• Reembolso em até 2 dias úteis</p>
+                            <p>• Suporte dedicado para famílias</p>
+                        </div>
+                    </div>
+                    
+                    <a href="#pricing" class="btn btn-green">
+                        Proteger minha família com garantia
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: linear-gradient(to bottom, rgba(5, 46, 22, 0.2), hsl(0 0% 10%));">
+        <div class="container">
+            <div style="max-width: 64rem; margin: 0 auto;">
+                <h2 class="text-4xl font-bold text-center mb-12">
+                    ❓ Dúvidas <span class="text-red-500">Frequentes</span>
+                </h2>
+
+                <div style="margin-bottom: 3rem;">
+                    <div class="accordion">
+                        <button class="accordion-header" onclick="toggleAccordion(0)">
+                            <span class="font-semibold">O curso funciona para crianças de todas as idades?</span>
+                            <span class="accordion-arrow">+</span>
+                        </button>
+                        <div class="accordion-content" id="accordion-0">
+                            <div class="text-gray-300">Sim! O curso é adaptável para crianças de 3 a 17 anos. Temos estratégias específicas para cada faixa etária, desde controle parental básico até conversas mais maduras sobre segurança digital.</div>
+                        </div>
+                    </div>
+
+                    <div class="accordion">
+                        <button class="accordion-header" onclick="toggleAccordion(1)">
+                            <span class="font-semibold">Preciso ser expert em tecnologia?</span>
+                            <span class="accordion-arrow">+</span>
+                        </button>
+                        <div class="accordion-content" id="accordion-1">
+                            <div class="text-gray-300">Absolutamente não! O curso foi criado para pais comuns, sem conhecimento técnico. Tudo é explicado passo a passo, com linguagem simples e vídeos práticos.</div>
+                        </div>
+                    </div>
+
+                    <div class="accordion">
+                        <button class="accordion-header" onclick="toggleAccordion(2)">
+                            <span class="font-semibold">Quanto tempo preciso dedicar por dia?</span>
+                            <span class="accordion-arrow">+</span>
+                        </button>
+                        <div class="accordion-content" id="accordion-2">
+                            <div class="text-gray-300">Apenas 15-30 minutos por dia são suficientes. O curso é dividido em módulos curtos que você pode assistir no seu ritmo, até mesmo no celular.</div>
+                        </div>
+                    </div>
+
+                    <div class="accordion">
+                        <button class="accordion-header" onclick="toggleAccordion(3)">
+                            <span class="font-semibold">E se eu não conseguir implementar as técnicas?</span>
+                            <span class="accordion-arrow">+</span>
+                        </button>
+                        <div class="accordion-content" id="accordion-3">
+                            <div class="text-gray-300">Você tem acesso ao grupo exclusivo de pais, onde pode tirar dúvidas e receber suporte. Além disso, nossa garantia de 7 dias te protege completamente.</div>
+                        </div>
+                    </div>
+
+                    <div class="accordion">
+                        <button class="accordion-header" onclick="toggleAccordion(4)">
+                            <span class="font-semibold">O conteúdo é atualizado?</span>
+                            <span class="accordion-arrow">+</span>
+                        </button>
+                        <div class="accordion-content" id="accordion-4">
+                            <div class="text-gray-300">Sim! Com a tecnologia mudando constantemente, atualizamos o curso regularmente com novas ameaças e ferramentas de proteção. Você recebe todas as atualizações gratuitamente.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final CTA -->
+                <div class="text-center mt-12">
+                    <p class="text-gray-300 mb-6">Ainda tem dúvidas? Fale conosco diretamente!</p>
+                    <a href="#pricing" class="btn btn-red">
+                        Começar agora mesmo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div style="max-width: 64rem; margin: 0 auto; text-align: center;">
+                <!-- Brand -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-2">Proteção Deles</h3>
+                    <p class="text-gray-400">Protegendo famílias brasileiras na era digital</p>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="contact-icon" style="color: rgb(34, 197, 94);">📞</div>
+                        <h4 class="font-semibold mb-2">WhatsApp</h4>
+                        <a href="https://wa.me/5532984645390" style="color: rgb(74, 222, 128); text-decoration: none;" onmouseover="this.style.color='rgb(34, 197, 94)'" onmouseout="this.style.color='rgb(74, 222, 128)'">
+                            (32) 98464-5390
+                        </a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon" style="color: rgb(59, 130, 246);">✉️</div>
+                        <h4 class="font-semibold mb-2">Email</h4>
+                        <a href="mailto:barcharthur@gmail.com" style="color: rgb(96, 165, 250); text-decoration: none;" onmouseover="this.style.color='rgb(59, 130, 246)'" onmouseout="this.style.color='rgb(96, 165, 250)'">
+                            barcharthur@gmail.com
+                        </a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon" style="color: rgb(236, 72, 153);">📷</div>
+                        <h4 class="font-semibold mb-2">Instagram</h4>
+                        <a href="https://instagram.com/protecaodelesbem" target="_blank" rel="noopener noreferrer" style="color: rgb(244, 114, 182); text-decoration: none;" onmouseover="this.style.color='rgb(236, 72, 153)'" onmouseout="this.style.color='rgb(244, 114, 182)'">
+                            @protecaodelesbem
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Legal -->
+                <div class="legal-section">
+                    <p class="text-gray-400 text-sm">
+                        © 2025 - Todos os direitos reservados - Proteção Deles
+                    </p>
+                    <div style="display: flex; gap: 1.5rem; font-size: 0.875rem;">
+                        <a href="#" style="color: rgb(156, 163, 175); text-decoration: none;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgb(156, 163, 175)'">Termos de Uso</a>
+                        <a href="#" style="color: rgb(156, 163, 175); text-decoration: none;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgb(156, 163, 175)'">Política de Privacidade</a>
+                        <a href="#" style="color: rgb(156, 163, 175); text-decoration: none;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgb(156, 163, 175)'">Suporte</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Accordion functionality
+        function toggleAccordion(index) {
+            const content = document.getElementById(`accordion-${index}`);
+            const arrow = document.querySelector(`#accordion-${index}`).previousElementSibling.querySelector('.accordion-arrow');
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                arrow.textContent = '+';
+            } else {
+                // Close all other accordions
+                document.querySelectorAll('.accordion-content').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelectorAll('.accordion-arrow').forEach(item => {
+                    item.textContent = '+';
+                });
+                
+                // Open clicked accordion
+                content.classList.add('active');
+                arrow.textContent = '−';
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            if (!button.getAttribute('href').startsWith('#')) {
+                button.addEventListener('click', function(e) {
+                    const originalText = this.textContent;
+                    this.textContent = 'Carregando...';
+                    this.style.opacity = '0.7';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.opacity = '1';
+                    }, 2000);
+                });
+            }
+        });
+
+        // Add scroll effect to hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-section');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+
+        // Add entrance animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(50px)';
+                section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(section);
+            });
+        });
+
+        // WhatsApp click tracking
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('WhatsApp link clicked');
+            });
+        });
+
+        // Email click tracking
+        document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('Email link clicked');
+            });
+        });
+    </script>
+</body>
+</html>
